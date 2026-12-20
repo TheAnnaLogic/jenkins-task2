@@ -19,15 +19,12 @@ pipeline {
                     steps {
                         script {
                             try {
-                                timeout(time: 60, unit: 'SECONDS') {
+                                timeout(time: 90, unit: 'SECONDS') {
                                     dir('target') {
                                         sh 'java -jar contact.war'
                                     }
                                 }
                             } catch (org.jenkinsci.plugins.workflow.steps.FlowInterruptedException e) {
-                                if (e.isActualInterruption()) {
-                                    throw e
-                                }
                                 echo 'Application stopped by timeout'
                             }
                         }
